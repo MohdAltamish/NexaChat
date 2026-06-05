@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Received message bubble — left-aligned per spec §3.5 -->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="@dimen/space_16"
+    android:paddingVertical="@dimen/space_2">
+
+    <LinearLayout
+        android:id="@+id/bubbleContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start"
+        android:background="@drawable/bg_bubble_received"
+        android:maxWidth="280dp"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/bubble_padding_h"
+        android:paddingVertical="@dimen/bubble_padding_v">
+
+        <!-- Message text -->
+        <TextView
+            android:id="@+id/messageText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.SecureChat.Body"
+            android:textColor="@color/text_primary" />
+
+        <!-- Bottom row: timestamp -->
+        <TextView
+            android:id="@+id/messageTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:layout_marginTop="@dimen/space_4"
+            android:textAppearance="@style/TextAppearance.SecureChat.Caption"
+            android:textColor="@color/text_tertiary"
+            android:textSize="11sp" />
+    </LinearLayout>
+</FrameLayout>
