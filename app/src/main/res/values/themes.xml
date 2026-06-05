@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Base dark theme — Material Design 3 -->
+    <style name="Theme.SecureChat" parent="Theme.Material3.Dark.NoActionBar">
+        <!-- Color system -->
+        <item name="colorPrimary">@color/accent</item>
+        <item name="colorOnPrimary">@color/text_inverse</item>
+        <item name="colorPrimaryContainer">@color/accent_dim</item>
+        <item name="colorOnPrimaryContainer">@color/text_primary</item>
+
+        <item name="colorSurface">@color/primary</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorSurfaceVariant">@color/secondary_surface</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+
+        <item name="colorOutline">@color/border</item>
+        <item name="colorError">@color/status_error</item>
+
+        <item name="android:colorBackground">@color/primary</item>
+        <item name="colorOnBackground">@color/text_primary</item>
+
+        <!-- Status bar and navigation bar -->
+        <item name="android:statusBarColor">@color/primary</item>
+        <item name="android:navigationBarColor">@color/primary</item>
+        <item name="android:windowLightStatusBar">false</item>
+
+        <!-- Default text appearance -->
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:textColorHint">@color/text_tertiary</item>
+
+        <!-- Text input styling -->
+        <item name="textInputStyle">@style/SecureChat.TextInputLayout</item>
+
+        <!-- Button styling -->
+        <item name="materialButtonStyle">@style/SecureChat.Button</item>
+    </style>
+
+    <!-- Splash screen theme — fullscreen immersive -->
+    <style name="Theme.SecureChat.Splash" parent="Theme.SecureChat">
+        <item name="android:windowBackground">@color/primary</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+
+    <!-- ===================== TYPOGRAPHY ===================== -->
+    <!-- Font family: Inter (400, 500, 600) with sans-serif fallback -->
+
+    <!-- Display: 28sp, weight 600, letterSpacing -0.5 -->
+    <style name="TextAppearance.SecureChat.Display" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="android:textSize">@dimen/text_display</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.02</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="lineHeight">36sp</item>
+    </style>
+
+    <!-- Headline: 22sp, weight 600, letterSpacing -0.3 -->
+    <style name="TextAppearance.SecureChat.Headline" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:textSize">@dimen/text_headline</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.014</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="lineHeight">29sp</item>
+    </style>
+
+    <!-- Title: 18sp, weight 500, letterSpacing -0.2 -->
+    <style name="TextAppearance.SecureChat.Title" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textSize">@dimen/text_title</item>
+        <item name="android:letterSpacing">-0.011</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:fontFamily">@font/inter_medium</item>
+        <item name="lineHeight">23sp</item>
+    </style>
+
+    <!-- Body: 16sp, weight 400, letterSpacing 0 -->
+    <style name="TextAppearance.SecureChat.Body" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="lineHeight">24sp</item>
+    </style>
+
+    <!-- Body Small: 14sp, weight 400 -->
+    <style name="TextAppearance.SecureChat.BodySmall" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textSize">@dimen/text_body_small</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="lineHeight">21sp</item>
+    </style>
+
+    <!-- Caption: 12sp, weight 400, letterSpacing 0.2 -->
+    <style name="TextAppearance.SecureChat.Caption" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:textSize">@dimen/text_caption</item>
+        <item name="android:letterSpacing">0.017</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="lineHeight">18sp</item>
+    </style>
+
+    <!-- Overline: 11sp, weight 500, letterSpacing 1.2, UPPERCASE -->
+    <style name="TextAppearance.SecureChat.Overline" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:textSize">@dimen/text_overline</item>
+        <item name="android:letterSpacing">0.1</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:fontFamily">@font/inter_medium</item>
+        <item name="lineHeight">16sp</item>
+    </style>
+
+    <!-- ===================== COMPONENTS ===================== -->
+
+    <!-- TextInputLayout — dark input field style -->
+    <style name="SecureChat.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxBackgroundColor">@color/secondary_surface</item>
+        <item name="boxStrokeColor">@color/border</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">1.5dp</item>
+        <item name="boxCornerRadiusTopStart">@dimen/corner_radius_md</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/corner_radius_md</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/corner_radius_md</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/corner_radius_md</item>
+        <item name="hintTextColor">@color/accent</item>
+        <item name="android:textColorHint">@color/text_tertiary</item>
+        <item name="startIconTint">@color/text_tertiary</item>
+        <item name="endIconTint">@color/text_tertiary</item>
+        <item name="errorTextColor">@color/status_error</item>
+        <item name="errorIconTint">@color/status_error</item>
+    </style>
+
+    <!-- Primary button — accent background -->
+    <style name="SecureChat.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="cornerRadius">@dimen/corner_radius_lg</item>
+        <item name="backgroundTint">@color/accent</item>
+        <item name="android:textColor">@color/text_inverse</item>
+        <item name="android:textAppearance">@style/TextAppearance.SecureChat.Title</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <!-- Outlined button — transparent bg with border -->
+    <style name="SecureChat.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="cornerRadius">@dimen/corner_radius_lg</item>
+        <item name="strokeColor">@color/border</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textAppearance">@style/TextAppearance.SecureChat.Body</item>
+        <item name="rippleColor">@color/ripple_accent</item>
+    </style>
+
+    <!-- Toolbar style -->
+    <style name="SecureChat.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@color/primary</item>
+        <item name="android:minHeight">@dimen/toolbar_height</item>
+        <item name="titleTextAppearance">@style/TextAppearance.SecureChat.Title</item>
+    </style>
+
+</resources>

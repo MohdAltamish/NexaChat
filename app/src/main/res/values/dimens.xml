@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Spacing system — 4dp base grid -->
+    <dimen name="space_2">2dp</dimen>
+    <dimen name="space_4">4dp</dimen>
+    <dimen name="space_8">8dp</dimen>
+    <dimen name="space_12">12dp</dimen>
+    <dimen name="space_16">16dp</dimen>
+    <dimen name="space_20">20dp</dimen>
+    <dimen name="space_24">24dp</dimen>
+    <dimen name="space_32">32dp</dimen>
+    <dimen name="space_40">40dp</dimen>
+    <dimen name="space_48">48dp</dimen>
+    <dimen name="space_64">64dp</dimen>
+
+    <!-- Corner radii -->
+    <dimen name="corner_radius_sm">8dp</dimen>
+    <dimen name="corner_radius_md">12dp</dimen>
+    <dimen name="corner_radius_lg">16dp</dimen>
+    <dimen name="corner_radius_xl">24dp</dimen>
+    <dimen name="corner_radius_full">999dp</dimen>
+
+    <!-- Icon sizes -->
+    <dimen name="icon_size_sm">18dp</dimen>
+    <dimen name="icon_size_md">22dp</dimen>
+    <dimen name="icon_size_lg">28dp</dimen>
+
+    <!-- Touch targets — NEVER go below 48dp -->
+    <dimen name="touch_target_min">48dp</dimen>
+    <dimen name="input_height">56dp</dimen>
+    <dimen name="button_height">52dp</dimen>
+    <dimen name="toolbar_height">64dp</dimen>
+
+    <!-- Avatars -->
+    <dimen name="avatar_sm">36dp</dimen>
+    <dimen name="avatar_md">44dp</dimen>
+    <dimen name="avatar_lg">56dp</dimen>
+    <dimen name="avatar_xl">80dp</dimen>
+
+    <!-- Message bubbles -->
+    <dimen name="bubble_padding_h">16dp</dimen>
+    <dimen name="bubble_padding_v">10dp</dimen>
+    <dimen name="bubble_corner_large">16dp</dimen>
+    <dimen name="bubble_corner_small">4dp</dimen>
+
+    <!-- Conversation list item -->
+    <dimen name="conversation_item_height">72dp</dimen>
+    <dimen name="unread_badge_min_size">20dp</dimen>
+    <dimen name="online_dot_size">10dp</dimen>
+
+    <!-- FAB -->
+    <dimen name="fab_size">56dp</dimen>
+    <dimen name="fab_margin">16dp</dimen>
+    <dimen name="fab_icon_size">24dp</dimen>
+
+    <!-- App logo -->
+    <dimen name="logo_size">72dp</dimen>
+
+    <!-- Typography sizes -->
+    <dimen name="text_display">28sp</dimen>
+    <dimen name="text_headline">22sp</dimen>
+    <dimen name="text_title">18sp</dimen>
+    <dimen name="text_body">16sp</dimen>
+    <dimen name="text_body_small">14sp</dimen>
+    <dimen name="text_caption">12sp</dimen>
+    <dimen name="text_overline">11sp</dimen>
+</resources>

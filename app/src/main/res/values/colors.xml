@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary brand — dark, trustworthy palette -->
+    <color name="primary">#0A0A0F</color>              <!-- Near-black background -->
+    <color name="primary_surface">#111118</color>       <!-- Card backgrounds -->
+    <color name="secondary_surface">#1A1A24</color>     <!-- Input fields -->
+    <color name="border">#2A2A38</color>                <!-- Dividers, borders -->
+
+    <!-- Accent — single brand color: deep violet -->
+    <color name="accent">#6C63FF</color>                <!-- Interactive elements -->
+    <color name="accent_dim">#3D3A8C</color>            <!-- Pressed state -->
+    <color name="accent_glow">#226C63FF</color>         <!-- Subtle bg tint -->
+
+    <!-- Text hierarchy — 4 levels only -->
+    <color name="text_primary">#F0F0F8</color>          <!-- Main content -->
+    <color name="text_secondary">#8B8BA0</color>        <!-- Metadata, hints -->
+    <color name="text_tertiary">#4A4A60</color>         <!-- Placeholders -->
+    <color name="text_inverse">#0A0A0F</color>          <!-- On accent bg -->
+
+    <!-- Status colors -->
+    <color name="status_online">#22C55E</color>         <!-- Online indicator -->
+    <color name="status_delivered">#6C63FF</color>      <!-- Double tick -->
+    <color name="status_read">#22C55E</color>           <!-- Double tick read -->
+    <color name="status_error">#EF4444</color>          <!-- Failed message -->
+    <color name="status_sending">#8B8BA0</color>        <!-- Single tick -->
+
+    <!-- Message bubbles -->
+    <color name="bubble_sent">#1E1B4B</color>           <!-- Own messages -->
+    <color name="bubble_received">#1A1A24</color>       <!-- Incoming messages -->
+    <color name="bubble_sent_border">#4338CA</color>    <!-- Sent border accent -->
+
+    <!-- Material 3 overrides -->
+    <color name="md_theme_dark_primary">#6C63FF</color>
+    <color name="md_theme_dark_onPrimary">#0A0A0F</color>
+    <color name="md_theme_dark_surface">#0A0A0F</color>
+    <color name="md_theme_dark_onSurface">#F0F0F8</color>
+    <color name="md_theme_dark_background">#0A0A0F</color>
+    <color name="md_theme_dark_onBackground">#F0F0F8</color>
+    <color name="md_theme_dark_surfaceVariant">#1A1A24</color>
+    <color name="md_theme_dark_outline">#2A2A38</color>
+    <color name="md_theme_dark_error">#EF4444</color>
+
+    <!-- Utility -->
+    <color name="transparent">#00000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+    <color name="ripple_accent">#336C63FF</color>
+
+    <!-- Password strength indicator -->
+    <color name="strength_weak">#EF4444</color>
+    <color name="strength_fair">#F97316</color>
+    <color name="strength_good">#EAB308</color>
+    <color name="strength_strong">#22C55E</color>
+</resources>
