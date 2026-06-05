@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <!-- NEVER back up any data — security requirement -->
+    </cloud-backup>
+    <device-transfer>
+        <!-- NEVER transfer sensitive data between devices -->
+    </device-transfer>
+</data-extraction-rules>

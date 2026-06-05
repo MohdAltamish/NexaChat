@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Network security configuration for SecureChat.
+    - Cleartext traffic is NEVER permitted.
+    - Certificate pinning is enforced for the server domain.
+    - For development: debug-overrides allow the local self-signed cert.
+    Update the pin digests with your actual server certificate SHA-256 fingerprints.
+-->
+<network-security-config>
+    <!-- Global: no cleartext traffic anywhere -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <!-- Server domain pinning — update with your production domain -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">securechat-server.railway.app</domain>
+        <pin-set>
+            <!-- Primary cert pin (SHA-256 of server cert's SubjectPublicKeyInfo) -->
+            <pin digest="SHA-256">ewdv0xoQ3hlYxb2oyEWGMNGA1vD12L8vW1K/yUoPHTY=</pin>
+            <!-- Backup cert pin -->
+            <pin digest="SHA-256">BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB=</pin>
+        </pin-set>
+    </domain-config>
+
+    <!-- Local development config for emulator -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">10.0.2.2</domain>
+        <trust-anchors>
+            <certificates src="@raw/server_cert" />
+        </trust-anchors>
+    </domain-config>
+
+    <!-- Debug only: trust user-installed CAs for testing with self-signed certs -->
+    <debug-overrides>
+        <trust-anchors>
+            <certificates src="user" />
+            <certificates src="system" />
+        </trust-anchors>
+    </debug-overrides>
+</network-security-config>
