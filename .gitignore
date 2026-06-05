@@ -1,0 +1,42 @@
+# Built application files
+*.apk
+*.aar
+*.ap_
+*.aab
+
+# Generated files
+bin/
+gen/
+out/
+build/
+
+# Gradle files
+.gradle/
+local.properties
+
+# Android Studio
+*.iml
+.idea/
+.DS_Store
+
+# Security-sensitive files — NEVER commit these
+*.jks
+*.keystore
+secrets.properties
+google-services.json
+.env
+/server/src/main/resources/tls/
+/app/src/main/res/raw/server_cert.cer
+
+# Log files
+*.log
+
+# Proguard
+-optimizationpasses
+
+# Node modules (if any tooling)
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
