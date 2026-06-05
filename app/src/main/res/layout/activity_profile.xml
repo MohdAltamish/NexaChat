@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Profile / Settings — Screen 6 per spec §3.5 -->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/primary"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Toolbar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/toolbar_height"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="@dimen/space_8">
+
+            <ImageView
+                android:id="@+id/backButton"
+                android:layout_width="@dimen/touch_target_min"
+                android:layout_height="@dimen/touch_target_min"
+                android:contentDescription="Back"
+                android:padding="@dimen/space_12"
+                android:src="@drawable/ic_back"
+                app:tint="@color/text_secondary" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_8"
+                android:text="@string/profile_title"
+                android:textAppearance="@style/TextAppearance.SecureChat.Title" />
+        </LinearLayout>
+
+        <View android:layout_width="match_parent" android:layout_height="1dp"
+            android:background="@color/border" />
+
+        <!-- Top section: Avatar + Name -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingVertical="@dimen/space_32">
+
+            <!-- Avatar -->
+            <TextView
+                android:id="@+id/avatarText"
+                android:layout_width="@dimen/avatar_xl"
+                android:layout_height="@dimen/avatar_xl"
+                android:background="@drawable/bg_send_button"
+                android:gravity="center"
+                android:text="S"
+                android:textAppearance="@style/TextAppearance.SecureChat.Display"
+                android:textColor="@color/white" />
+
+            <!-- Display name -->
+            <TextView
+                android:id="@+id/displayName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_16"
+                android:textAppearance="@style/TextAppearance.SecureChat.Headline" />
+
+            <!-- Username -->
+            <TextView
+                android:id="@+id/username"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_4"
+                android:textAppearance="@style/TextAppearance.SecureChat.BodySmall"
+                android:textColor="@color/text_secondary" />
+
+            <!-- Edit profile link -->
+            <TextView
+                android:id="@+id/editProfileButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_12"
+                android:text="@string/action_edit_profile"
+                android:textAppearance="@style/TextAppearance.SecureChat.BodySmall"
+                android:textColor="@color/accent"
+                android:paddingVertical="@dimen/space_4" />
+        </LinearLayout>
+
+        <!-- ACCOUNT Section -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="@dimen/space_16"
+            android:paddingVertical="@dimen/space_8"
+            android:text="@string/section_account"
+            android:textAppearance="@style/TextAppearance.SecureChat.Overline" />
+
+        <include layout="@layout/item_settings_row" android:id="@+id/settingChangeUsername" />
+        <include layout="@layout/item_settings_row" android:id="@+id/settingChangeEmail" />
+        <include layout="@layout/item_settings_row" android:id="@+id/settingChangePassword" />
+
+        <View android:layout_width="match_parent" android:layout_height="@dimen/space_8" />
+
+        <!-- SECURITY Section -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="@dimen/space_16"
+            android:paddingVertical="@dimen/space_8"
+            android:text="@string/section_security"
+            android:textAppearance="@style/TextAppearance.SecureChat.Overline" />
+
+        <include layout="@layout/item_settings_row" android:id="@+id/settingEncryptionKey" />
+        <include layout="@layout/item_settings_row" android:id="@+id/settingActiveSessions" />
+
+        <View android:layout_width="match_parent" android:layout_height="@dimen/space_8" />
+
+        <!-- ABOUT Section -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="@dimen/space_16"
+            android:paddingVertical="@dimen/space_8"
+            android:text="@string/section_about"
+            android:textAppearance="@style/TextAppearance.SecureChat.Overline" />
+
+        <include layout="@layout/item_settings_row" android:id="@+id/settingVersion" />
+        <include layout="@layout/item_settings_row" android:id="@+id/settingPrivacyPolicy" />
+
+        <!-- Logout button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/logoutButton"
+            style="@style/SecureChat.Button.Outlined"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/button_height"
+            android:layout_marginHorizontal="@dimen/space_16"
+            android:layout_marginTop="@dimen/space_32"
+            android:layout_marginBottom="@dimen/space_48"
+            android:text="@string/action_logout"
+            android:textColor="@color/status_error"
+            app:strokeColor="@color/status_error" />
+
+    </LinearLayout>
+</ScrollView>
