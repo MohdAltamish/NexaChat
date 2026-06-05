@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexaChat — Web Test Client</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0f14;
+      --surface: #161a24;
+      --surface2: #1e2436;
+      --surface3: #252d42;
+      --accent: #6c63ff;
+      --accent2: #a78bfa;
+      --accent-glow: rgba(108,99,255,0.35);
+      --green: #22c55e;
+      --red: #ef4444;
+      --text: #e8eaf0;
+      --text2: #8892a4;
+      --border: rgba(255,255,255,0.07);
+      --bubble-out: linear-gradient(135deg,#6c63ff,#a78bfa);
+      --bubble-in: #1e2436;
+      --radius: 16px;
+      --shadow: 0 8px 32px rgba(0,0,0,0.45);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* ─── Header ─── */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 24px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo-icon {
+      width: 36px; height: 36px;
+      background: var(--bubble-out);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+    .logo h1 { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.5px; }
+    .logo span { color: var(--accent2); }
+    #status-badge {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.8rem; font-weight: 500; color: var(--text2);
+      background: var(--surface2); padding: 6px 14px;
+      border-radius: 999px; border: 1px solid var(--border);
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--red);
+      transition: background 0.3s;
+    }
+    .dot.connected { background: var(--green); box-shadow: 0 0 8px var(--green); }
+
+    /* ─── Layout ─── */
+    .app {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    /* ─── Sidebar ─── */
+    .sidebar {
+      width: 320px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+    .sidebar-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 14px;
+      background: none;
+      border: none;
+      color: var(--text2);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      border-bottom: 2px solid transparent;
+    }
+    .tab-btn:hover { color: var(--text); background: var(--surface2); }
+    .tab-btn.active { color: var(--accent2); border-bottom-color: var(--accent); }
+
+    .tab-panel { display: none; padding: 20px; flex-direction: column; gap: 12px; }
+    .tab-panel.active { display: flex; }
+
+    label { font-size: 0.78rem; font-weight: 500; color: var(--text2); margin-bottom: 2px; display: block; }
+    input[type="text"], input[type="email"], input[type="password"] {
+      width: 100%;
+      padding: 10px 14px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+    .btn {
+      padding: 11px 16px;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+    }
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); box-shadow: 0 4px 20px var(--accent-glow); }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-outline {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text2);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent2); }
+
+    .sidebar-msg {
+      font-size: 0.8rem;
+      text-align: center;
+      padding: 8px;
+      border-radius: 8px;
+    }
+    .sidebar-msg.success { background: rgba(34,197,94,0.15); color: var(--green); }
+    .sidebar-msg.error { background: rgba(239,68,68,0.15); color: var(--red); }
+
+    .user-info {
+      margin-top: 4px;
+      padding: 12px;
+      background: var(--surface2);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text2);
+      word-break: break-all;
+    }
+    .user-info strong { color: var(--text); display: block; margin-bottom: 4px; }
+
+    /* ─── Chat target ─── */
+    .chat-target {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .chat-target label { margin-bottom: 6px; }
+    .chat-target-row { display: flex; gap: 8px; }
+    .chat-target-row input { flex: 1; }
+
+    /* ─── Chat area ─── */
+    .chat-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+    }
+
+    .chat-header {
+      padding: 14px 24px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .chat-avatar {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: var(--bubble-out);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.9rem;
+    }
+    .chat-header-info h2 { font-size: 1rem; font-weight: 600; }
+    .chat-header-info p { font-size: 0.78rem; color: var(--text2); }
+
+    #messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      scroll-behavior: smooth;
+    }
+    #messages::-webkit-scrollbar { width: 4px; }
+    #messages::-webkit-scrollbar-track { background: transparent; }
+    #messages::-webkit-scrollbar-thumb { background: var(--surface3); border-radius: 4px; }
+
+    .message {
+      max-width: 68%;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      animation: fadeUp 0.2s ease;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .message.out { align-self: flex-end; align-items: flex-end; }
+    .message.in  { align-self: flex-start; align-items: flex-start; }
+    .message.system { align-self: center; align-items: center; max-width: 90%; }
+
+    .bubble {
+      padding: 10px 14px;
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+    .message.out  .bubble { background: var(--bubble-out); color: #fff; border-bottom-right-radius: 4px; }
+    .message.in   .bubble { background: var(--bubble-in); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+    .message.system .bubble {
+      background: rgba(108,99,255,0.12);
+      border: 1px solid rgba(108,99,255,0.2);
+      color: var(--accent2);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+    .msg-time {
+      font-size: 0.7rem;
+      color: var(--text2);
+      padding: 0 4px;
+    }
+    .msg-status { font-size: 0.7rem; color: var(--accent2); }
+
+    .empty-state {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: var(--text2);
+    }
+    .empty-state .icon { font-size: 3rem; opacity: 0.4; }
+    .empty-state p { font-size: 0.9rem; opacity: 0.6; }
+
+    /* ─── Input bar ─── */
+    .input-bar {
+      padding: 16px 24px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 12px;
+      align-items: flex-end;
+    }
+    #msg-input {
+      flex: 1;
+      padding: 12px 16px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      resize: none;
+      height: 46px;
+      max-height: 120px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    #msg-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+    #send-btn {
+      width: 46px; height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border: none;
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    #send-btn:hover { opacity: 0.85; transform: scale(1.05); }
+    #send-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+    /* ─── Log panel ─── */
+    .log-panel {
+      height: 140px;
+      background: #0a0c10;
+      border-top: 1px solid var(--border);
+      overflow-y: auto;
+      padding: 8px 16px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.72rem;
+    }
+    .log-panel::-webkit-scrollbar { width: 3px; }
+    .log-panel::-webkit-scrollbar-thumb { background: var(--surface3); }
+    .log-line { padding: 1px 0; line-height: 1.6; }
+    .log-line.info  { color: #64b5f6; }
+    .log-line.send  { color: #a5d6a7; }
+    .log-line.recv  { color: #ce93d8; }
+    .log-line.err   { color: #ef9a9a; }
+    .log-line.ok    { color: var(--green); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">💬</div>
+    <h1>Nexa<span>Chat</span> <small style="font-size:0.65rem;color:var(--text2);font-weight:400">Web Test Client</small></h1>
+  </div>
+  <div id="status-badge">
+    <span class="dot" id="conn-dot"></span>
+    <span id="conn-label">Disconnected</span>
+  </div>
+</header>
+
+<div class="app">
+
+  <!-- ─── Sidebar ─── -->
+  <div class="sidebar">
+    <div class="sidebar-tabs">
+      <button class="tab-btn active" onclick="showTab('register')" id="tab-register">Register</button>
+      <button class="tab-btn" onclick="showTab('login')" id="tab-login">Login</button>
+    </div>
+
+    <!-- Register Panel -->
+    <div class="tab-panel active" id="panel-register">
+      <div>
+        <label>Username</label>
+        <input id="reg-username" type="text" placeholder="e.g. altamish" autocomplete="off" />
+      </div>
+      <div>
+        <label>Email</label>
+        <input id="reg-email" type="email" placeholder="you@example.com" />
+      </div>
+      <div>
+        <label>Password</label>
+        <input id="reg-password" type="password" placeholder="••••••••" />
+      </div>
+      <button class="btn btn-primary" onclick="doRegister()">Create Account</button>
+      <div id="reg-msg"></div>
+    </div>
+
+    <!-- Login Panel -->
+    <div class="tab-panel" id="panel-login">
+      <div>
+        <label>Username</label>
+        <input id="login-username" type="text" placeholder="your username" autocomplete="off" />
+      </div>
+      <div>
+        <label>Password</label>
+        <input id="login-password" type="password" placeholder="••••••••" />
+      </div>
+      <button class="btn btn-primary" onclick="doLogin()">Sign In</button>
+      <button class="btn btn-outline" onclick="doLogout()" style="margin-top:2px">Sign Out</button>
+      <div id="login-msg"></div>
+    </div>
+
+    <!-- User Info (shown after auth) -->
+    <div id="user-info-box" style="padding:16px;display:none">
+      <div class="user-info">
+        <strong id="ui-username">—</strong>
+        <span id="ui-userid" style="font-size:0.72rem;word-break:break-all;"></span>
+      </div>
+    </div>
+
+    <!-- Chat target -->
+    <div class="chat-target">
+      <label>Send to (username or userId)</label>
+      <div class="chat-target-row">
+        <input id="target-user" type="text" placeholder="e.g. alice" autocomplete="off" />
+        <button class="btn btn-outline" style="white-space:nowrap;padding:10px 12px" onclick="resolveTarget()">→</button>
+      </div>
+      <div id="target-msg" style="margin-top:6px;font-size:0.78rem;color:var(--text2)"></div>
+    </div>
+  </div>
+
+  <!-- ─── Chat area ─── -->
+  <div class="chat-area">
+    <div class="chat-header">
+      <div class="chat-avatar" id="chat-avatar">?</div>
+      <div class="chat-header-info">
+        <h2 id="chat-name">Select a user</h2>
+        <p id="chat-sub">Enter a username in the sidebar to start chatting</p>
+      </div>
+    </div>
+
+    <div id="messages">
+      <div class="empty-state">
+        <div class="icon">💬</div>
+        <p>Connect to the server and log in to start chatting</p>
+        <p style="font-size:0.78rem;margin-top:4px;opacity:0.5">Make sure the Java server is running on port 8080</p>
+      </div>
+    </div>
+
+    <div class="input-bar">
+      <textarea id="msg-input" placeholder="Type a message…" rows="1"
+        onkeydown="handleMsgKey(event)" oninput="autoResize(this)"></textarea>
+      <button id="send-btn" onclick="sendChatMessage()" disabled title="Send">➤</button>
+    </div>
+
+    <!-- Raw log -->
+    <div class="log-panel" id="log"></div>
+  </div>
+</div>
+
+<script>
+  // ── Config ──
+  const WS_URL = 'ws://localhost:8080';
+
+  // ── State ──
+  let ws = null;
+  let jwt = null;
+  let myUserId = null;
+  let myUsername = null;
+  let targetUserId = null;
+  let targetUsername = null;
+  let pendingMsgIds = {};
+  let connectedOnce = false;
+
+  // ── WebSocket ──
+  function connect() {
+    if (ws && ws.readyState <= 1) return;
+    log('info', `Connecting to ${WS_URL}…`);
+    ws = new WebSocket(WS_URL);
+
+    ws.onopen = () => {
+      setStatus(true);
+      log('ok', 'Connected to NexaChat server ✓');
+      connectedOnce = true;
+    };
+
+    ws.onclose = () => {
+      setStatus(false);
+      log('err', 'Disconnected from server. Retrying in 3s…');
+      setTimeout(connect, 3000);
+    };
+
+    ws.onerror = () => {
+      log('err', 'WebSocket error — is the server running? (java -jar server.jar)');
+    };
+
+    ws.onmessage = (evt) => {
+      log('recv', evt.data);
+      handleServerMsg(evt.data);
+    };
+  }
+
+  function send(obj) {
+    if (!ws || ws.readyState !== 1) { log('err', 'Not connected'); return; }
+    const str = JSON.stringify(obj);
+    ws.send(str);
+    log('send', str);
+  }
+
+  // ── Auth ──
+  async function doRegister() {
+    const username = v('reg-username');
+    const email    = v('reg-email');
+    const password = v('reg-password');
+    if (!username || !email || !password) { showMsg('reg-msg','All fields required','error'); return; }
+
+    const hash = await sha256(password);
+    send({
+      type: 'AUTH_REGISTER',
+      requestId: rid(),
+      payload: { username, email, passwordHash: hash, rsaPublicKey: null }
+    });
+  }
+
+  async function doLogin() {
+    const username = v('login-username');
+    const password = v('login-password');
+    if (!username || !password) { showMsg('login-msg','Enter username and password','error'); return; }
+
+    const hash = await sha256(password);
+    send({
+      type: 'AUTH_LOGIN',
+      requestId: rid(),
+      payload: { username, passwordHash: hash }
+    });
+  }
+
+  function doLogout() {
+    send({ type: 'AUTH_LOGOUT', requestId: rid(), payload: {} });
+    jwt = null; myUserId = null; myUsername = null;
+    document.getElementById('user-info-box').style.display = 'none';
+    document.getElementById('send-btn').disabled = true;
+    showMsg('login-msg', 'Logged out', 'success');
+    appendSystemMsg('You have been logged out.');
+  }
+
+  // ── Target user ──
+  function resolveTarget() {
+    const val = v('target-user').trim();
+    if (!val) return;
+    targetUsername = val;
+    targetUserId = val; // will be resolved by KEY_REQUEST response
+    document.getElementById('chat-name').textContent = val;
+    document.getElementById('chat-avatar').textContent = val[0].toUpperCase();
+    document.getElementById('chat-sub').textContent = `Chatting with ${val}`;
+    document.getElementById('target-msg').textContent = `Target set to: ${val}`;
+    if (jwt) document.getElementById('send-btn').disabled = false;
+
+    // Request public key to resolve userId
+    if (jwt) {
+      send({
+        type: 'KEY_REQUEST',
+        authorization: jwt,
+        requestId: rid(),
+        payload: { targetUserId: val }
+      });
+    }
+
+    clearMessages();
+    appendSystemMsg(`Conversation with ${val}`);
+  }
+
+  // ── Messaging ──
+  function sendChatMessage() {
+    const text = document.getElementById('msg-input').value.trim();
+    if (!text || !jwt || !targetUserId) return;
+
+    const msgId = rid();
+    // In a real app, we'd encrypt. For testing, we send "plaintext" as ciphertext
+    send({
+      type: 'MSG_SEND',
+      authorization: jwt,
+      requestId: msgId,
+      payload: {
+        to: targetUserId,
+        iv: '',
+        ciphertext: text,   // NOT encrypted — this is a test client only
+        encryptedAESKey: '',
+        messageType: 'text'
+      }
+    });
+
+    pendingMsgIds[msgId] = appendMessage('out', text);
+    document.getElementById('msg-input').value = '';
+    document.getElementById('msg-input').style.height = '46px';
+  }
+
+  // ── Server message handler ──
+  function handleServerMsg(raw) {
+    let msg;
+    try { msg = JSON.parse(raw.trim()); } catch { return; }
+
+    switch (msg.type) {
+      case 'AUTH_SUCCESS':
+        jwt = msg.payload.jwt;
+        myUserId = msg.payload.userId;
+        document.getElementById('ui-username').textContent = '👤 ' + (myUsername || 'User');
+        document.getElementById('ui-userid').textContent = 'ID: ' + myUserId;
+        document.getElementById('user-info-box').style.display = 'block';
+        if (targetUserId) document.getElementById('send-btn').disabled = false;
+        showMsg('reg-msg', '✓ Registered & logged in!', 'success');
+        showMsg('login-msg', '✓ Logged in!', 'success');
+        appendSystemMsg(`Authenticated as ${myUsername || myUserId}`);
+        break;
+
+      case 'AUTH_FAILURE':
+        showMsg('reg-msg', '✗ ' + msg.payload.error, 'error');
+        showMsg('login-msg', '✗ ' + msg.payload.error, 'error');
+        break;
+
+      case 'MSG_RECEIVED':
+        const from = msg.payload.from;
+        const text = msg.payload.ciphertext || '[encrypted]';
+        appendMessage('in', text, from);
+        send({ type: 'MSG_ACK', authorization: jwt, requestId: rid(),
+               payload: { messageId: msg.payload.messageId, status: 'delivered' }});
+        break;
+
+      case 'MSG_ACK':
+        if (pendingMsgIds[msg.payload.messageId]) {
+          const el = pendingMsgIds[msg.payload.messageId];
+          const s = el.querySelector('.msg-status');
+          if (s) s.textContent = msg.payload.status === 'delivered' ? '✓✓' : '✓';
+        }
+        break;
+
+      case 'KEY_RESPONSE':
+        // Resolved the actual userId for the target username
+        targetUserId = msg.payload.userId;
+        document.getElementById('target-msg').textContent =
+          `Resolved: ${msg.payload.username} → ${targetUserId}`;
+        break;
+
+      case 'TYPING_START':
+        document.getElementById('chat-sub').textContent = `${targetUsername} is typing…`;
+        break;
+      case 'TYPING_STOP':
+        document.getElementById('chat-sub').textContent = `Chatting with ${targetUsername}`;
+        break;
+
+      case 'ERROR':
+        log('err', `Server error ${msg.payload.code}: ${msg.payload.message}`);
+        break;
+    }
+  }
+
+  // ── Message helpers ──
+  function appendMessage(dir, text, from) {
+    const msgs = document.getElementById('messages');
+    const empties = msgs.querySelectorAll('.empty-state');
+    empties.forEach(e => e.remove());
+
+    const time = new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+    const el = document.createElement('div');
+    el.className = `message ${dir}`;
+    el.innerHTML = `
+      <div class="bubble">${escHtml(text)}</div>
+      <div style="display:flex;gap:6px;align-items:center">
+        ${from ? `<span style="font-size:0.7rem;color:var(--text2)">${escHtml(from)}</span>` : ''}
+        <span class="msg-time">${time}</span>
+        ${dir === 'out' ? `<span class="msg-status">✓</span>` : ''}
+      </div>`;
+    msgs.appendChild(el);
+    msgs.scrollTop = msgs.scrollHeight;
+    return el;
+  }
+
+  function appendSystemMsg(text) {
+    const msgs = document.getElementById('messages');
+    const el = document.createElement('div');
+    el.className = 'message system';
+    el.innerHTML = `<div class="bubble">${escHtml(text)}</div>`;
+    msgs.appendChild(el);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function clearMessages() {
+    document.getElementById('messages').innerHTML = '';
+  }
+
+  // ── UI helpers ──
+  function showTab(name) {
+    ['register','login'].forEach(t => {
+      document.getElementById(`panel-${t}`).classList.toggle('active', t === name);
+      document.getElementById(`tab-${t}`).classList.toggle('active', t === name);
+    });
+    if (name === 'login') myUsername = v('login-username');
+    if (name === 'register') myUsername = v('reg-username');
+  }
+
+  function showMsg(id, msg, type) {
+    const el = document.getElementById(id);
+    el.className = `sidebar-msg ${type}`;
+    el.textContent = msg;
+    setTimeout(() => { el.textContent = ''; el.className = ''; }, 4000);
+  }
+
+  function setStatus(connected) {
+    document.getElementById('conn-dot').classList.toggle('connected', connected);
+    document.getElementById('conn-label').textContent = connected ? 'Connected' : 'Disconnected';
+  }
+
+  function log(type, msg) {
+    const panel = document.getElementById('log');
+    const line = document.createElement('div');
+    line.className = `log-line ${type}`;
+    const ts = new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    line.textContent = `[${ts}] ${msg}`;
+    panel.appendChild(line);
+    panel.scrollTop = panel.scrollHeight;
+  }
+
+  function v(id) { return document.getElementById(id).value.trim(); }
+  function rid() { return Math.random().toString(36).slice(2,10); }
+  function escHtml(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+  function handleMsgKey(e) {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChatMessage(); }
+  }
+  function autoResize(el) {
+    el.style.height = '46px';
+    el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+  }
+
+  // ── SHA-256 (Web Crypto) ──
+  async function sha256(str) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+  }
+
+  // Input listeners to capture username at login time
+  document.getElementById('login-username').addEventListener('input', e => myUsername = e.target.value.trim());
+  document.getElementById('reg-username').addEventListener('input', e => myUsername = e.target.value.trim());
+
+  // ── Boot ──
+  connect();
+</script>
+</body>
+</html>
